@@ -1,4 +1,4 @@
-[한국어](README.md) | English
+[한국어](README.md) | English | [简体中文](README.zh.md)
 
 # Human Advancement Open Research Initiative
 
