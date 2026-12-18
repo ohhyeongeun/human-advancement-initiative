@@ -1,3 +1,5 @@
+한국어 | [English](README.en.md)
+
 # Human Advancement Open Research Initiative
 # 인류 발전 오픈 리서치 이니셔티브
 
