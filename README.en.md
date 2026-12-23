@@ -19,7 +19,7 @@ The full vision is in [vision.en.md](vision.en.md).
 | Geospatial Information Research Division | Digital innovation in real-world space | Geospatial information contributions based on a cadastre major (admdongkor, etc.) |
 | Civilization Research Division | Analyzing humanity's long-term development potential | The cognitive-resource expansion project, fiscal and population dynamics models |
 
-Other contributions: [Sherlock](https://github.com/sherlock-project/sherlock/pull/3323) — adding Korean sites (under review)
+Other contributions: [Sherlock](https://github.com/sherlock-project/sherlock/pull/3323) — six Korean sites added (merged into master on 2026-12-23)
 
 Researcher profile: [ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 

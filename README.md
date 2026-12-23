@@ -20,7 +20,7 @@
 | 공간정보 연구부 | 현실 공간의 디지털 혁신 | 지적학 전공 기반 공간정보 기여 (admdongkor 등) |
 | 문명 연구부 | 인류의 장기 발전 가능성 분석 | 인지자원 확충 프로젝트, 재정·인구 동학 모형 |
 
-기타 기여: [Sherlock](https://github.com/sherlock-project/sherlock/pull/3323) 한국 사이트 추가 (리뷰 중)
+기타 기여: [Sherlock](https://github.com/sherlock-project/sherlock/pull/3323) 한국 사이트 6개 추가 (2026-12-23 master 병합)
 
 연구자 프로필: [ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 

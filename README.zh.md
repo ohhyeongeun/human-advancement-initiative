@@ -20,7 +20,7 @@
 | 空间信息研究部 | 现实空间的数字化创新 | 基于地籍学专业的空间信息贡献（admdongkor 等） |
 | 文明研究部 | 分析人类长期发展的可能性 | 认知资源扩充项目、财政与人口动态模型 |
 
-其他贡献：[Sherlock](https://github.com/sherlock-project/sherlock/pull/3323) 添加韩国网站（审查中）
+其他贡献：[Sherlock](https://github.com/sherlock-project/sherlock/pull/3323) 添加 6 个韩国网站（2026-12-23 已合并到 master）
 
 研究者主页：[ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 
