@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Diversity, Verification, Concentration: A Literature Synthesis and a Minimal Allocation Model of the Bottlenecks to Human Progress"
+authors:
+  - family-names: Oh
+    given-names: Hyeon-Geun
+    orcid: "https://orcid.org/0009-0007-6327-2520"
+version: 0.1.0
+date-released: 2026-12-25
+repository-code: "https://github.com/ohhyeongeun/human-advancement-initiative/tree/main/papers/progress-bottlenecks"
+license:
+  - CC-BY-4.0
+  - MIT
