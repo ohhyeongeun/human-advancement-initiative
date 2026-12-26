@@ -2,7 +2,7 @@
 
 **Diversity, Verification, Concentration: A Literature Synthesis and a Minimal Allocation Model of the Bottlenecks to Human Progress**
 
-오현근 (Hyeon-Geun Oh) · 청주대학교 지적학과 · [ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
+오현근 (Hyeon-Geun Oh) · 청주대학교 인문사회대학 지적학과 · [ORCID 0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 
 작업 논문 v0.2.1 · 2026-12-26 (v0.1: 2026-12-25) · 동료평가를 거치지 않음
 
