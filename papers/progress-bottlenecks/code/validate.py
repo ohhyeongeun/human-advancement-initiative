@@ -139,6 +139,7 @@ def main():
     print("matched", n, "correlation of score with log citations", round(rho, 3))
     fig = figure(years, cites, n)
     fig.savefig(ROOT / "figures" / "fig3_validation.svg", metadata={"Date": None})
+    fig.savefig(ROOT / "figures" / "fig3_validation.pdf", metadata={"CreationDate": None})
     return fig
 
 

@@ -64,3 +64,4 @@ if __name__ == "__main__":
     for name, f in (("fig1_threshold", fig1), ("fig2_flood", fig2)):
         fig = f()
         fig.savefig(ROOT / "figures" / f"{name}.svg", metadata={"Date": None})
+        fig.savefig(ROOT / "figures" / f"{name}.pdf", metadata={"CreationDate": None})
