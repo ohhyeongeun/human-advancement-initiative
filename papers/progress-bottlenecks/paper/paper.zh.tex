@@ -1,0 +1,281 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\graphicspath{{../figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\title{\textbf{多样性、验证与集中：\\人类发展瓶颈的文献综合与最小配置模型}}
+\author{吴贤根（Hyeon-Geun Oh）\\[2pt]
+\small 清州大学地籍学科，韩国清州\\
+\small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{https://orcid.org/0009-0007-6327-2520}}
+\date{工作论文 v0.2.1 \textperiodcentered{} 2026 年 12 月 26 日（v0.1：2026 年 12 月 25 日）\\[2pt]\small 未经同行评审。本文为中文译本，以韩文版（\texttt{paper.tex}）为准。}
+\begin{document}
+\maketitle
+
+\section*{摘要}
+要加快人类发展，应在普遍性、改善现实、多样性、认知资源和资本集中之间选择哪一个？本文主张，这五者并非相互竞争的答案，而是同一过程（探索、验证、集中、扩散、参与）的不同阶段。经验研究只部分支持这一主张：有实验显示，连接受限的群体得到了更复杂的解法，但也有相反的结果；科研经费集中的收益大体递减；成为发明者的机会则因父母收入而差异悬殊。随后，本文提出一个比较集中与分散的最小模型。将资源集中于前 $q$ 比例的对象，只有当规模收益 $\beta$ 超过阈值 $\beta^*=1-\ln G/\ln(1/q)$ 时才优于平均分配，其中选择增益 $G$ 取决于评价的准确度。用机器学习会议 ICLR 的评审记录检验模型，发现公式大幅高估了选择的增益。评审分数与对数被引次数的相关系数为 0.58，但分数最高的 10\% 论文的平均被引次数仅为总体平均的 1.67 倍（95\% 区间 0.85--3.08），远低于公式预测的 5.35 倍，因为分数未能识别出少数极为成功的论文。第二个模型的前提是验证投入固定而候选者增加，这在该会议上同样不成立：投稿增加约 24 倍的同时，评审也随之增加。因此，不应将公式的阈值用于实际配置决策。作为替代，本文提出一种程序：依据历史记录直接估计增益，在记录不足以定论时暂不判断。
+
+\textbf{关键词：}进步；探索与利用；科研经费配置；集体智慧；同行评审；可重复性；人工智能
+
+\section*{1. 问题的提出}
+“要使人类发展，应当做什么”这一问题，常被表述为在若干答案中选择其一：是遵循普遍原理，是改善眼前现实，是守护多样性，是增加认知资源，还是把资本投向一处？本文将其转换为瓶颈问题。如果五者是同一过程的不同阶段，那么最有价值的投资，就是对当时最为阻塞的阶段的投资。
+
+对发展速度的担忧是有依据的。一项针对美国整体经济的估计显示，自 20 世纪 30 年代以来，研究投入增加到约 23 倍，而研究生产率降至约四十一分之一；要维持增长率，研究投入约每 13 年须翻一番（\href{https://doi.org/10.1257/aer.20180338}{Bloom et al. 2020}）。也有报告称，论文和专利对既有脉络的颠覆性在下降（\href{https://doi.org/10.1038/s41586-022-05543-x}{Park et al. 2023}）。不过后一结果尚有争议。批评者认为，参考文献被记录为 0 篇的数据错误造成了下降的假象（\href{https://doi.org/10.48550/arXiv.2402.14583}{Holst et al. 2024}，预印本）；原作者则反驳说，即使采用该标准，下降依然存在（\href{https://doi.org/10.48550/arXiv.2503.00184}{Park et al. 2025}，预印本）。
+
+\subsection*{1.1 术语与价值前提}
+本文所说的\textbf{发展}，是指人们过上自己所珍视的生活的能力得到扩展，并传递给下一代。这是规范性前提，而非有待证明的命题。当收入、寿命、自由与减少痛苦发生冲突时孰先孰后，本文的分析无法决定。
+
+本文把\textbf{普遍性}理解为程序的共享，而非结论的统一。它包括这样一些规则：任何人都可以反驳，以证据加以检验，错了就改正。
+
+\subsection*{1.2 文献范围}
+本文不是系统综述，而是就每项主张寻找代表性研究和相反研究的叙述性综合。第 3 节的模型在第 4 节用真实评审数据加以检验。有四篇文献是通过公开的其他版本而非正式出版本核对内容的：Azoulay et al. (2011) 用的是\href{https://faculty.haas.berkeley.edu/manso/hhmi.pdf}{作者公开版}，Murray et al. (2016) 是\href{https://discovery-pp.ucl.ac.uk/id/eprint/17761/1/17761.pdf}{2009 年工作论文版}，Park et al. (2023) 是\href{https://arxiv.org/abs/2106.11184}{作者稿}，Wu et al. (2019) 是\href{https://arxiv.org/abs/1709.02445}{预印本}。这些版本的具体数字可能与出版本不同。
+
+\section*{2. 五个阶段与证据}
+\subsection*{2.1 探索：多样性有条件地有利}
+有观点认为，创新与其说是少数天才的产物，不如说是源于社会连接、传递保真度和文化变异的集体属性（\href{https://doi.org/10.1098/rstb.2015.0192}{Muthukrishna \& Henrich 2016}）。但“人口越多文化越复杂”的模型，在假设和考古证据两方面都受到批评（\href{https://doi.org/10.1073/pnas.1520288113}{Vaesen et al. 2016}）。仅凭规模不足以解释。
+
+增加连接也并非总是有益。在一项比较 24 个六人群体的实验中，同时找到两条路径上关键创新的群体，在完全连接条件下一个也没有，在部分连接条件下则为 12 个中的 7 个。完全连接的群体起初领先，但较早停滞（\href{https://doi.org/10.1073/pnas.1518798113}{Derex \& Boyd 2016}）。相反，在 256 次十六人群体的在线实验中，信息传播较快的网络得分更高（\href{https://doi.org/10.1073/pnas.1110069108}{Mason \& Watts 2012}）。两项实验的任务结构不同，哪一种更接近现实中的研究，尚无定论。
+
+“多样性胜过能力”这一命题也应作同样的限定。最初的计算模型表明，随机抽取的群体可以胜过由最优者组成的群体（\href{https://doi.org/10.1073/pnas.0403723101}{Hong \& Page 2004}）。后续研究重现了这一结果，但也表明，当问题具有规律性、专长可以从一个问题迁移到另一个问题时，由最优者组成的群体更胜一筹（\href{https://doi.org/10.1086/701070}{Grim et al. 2019}）。较为稳妥的解读是：问题越陌生，多样性的价值越大。
+
+团队规模也意味着分工。一项对超过 6{,}500 万件论文、专利和软件的分析发现，小团队倾向于开辟新方向，大团队倾向于发展既有方向（\href{https://doi.org/10.1038/s41586-019-0941-9}{Wu et al. 2019}）。这一数量取自出版本摘要，所核对的预印本则写作超过 5{,}000 万件。该研究使用的指标与第 1 节所述争议中的指标同属一类，解读时需谨慎。
+
+\subsection*{2.2 验证：积累的条件}
+在错误的结果之上无法积累。重做 100 项心理学研究时，原研究中 97\% 具有统计显著性，而重复研究中只有 36\% 显著（\href{https://doi.org/10.1126/science.aac4716}{Open Science Collaboration 2015}）。这是单一领域的结果，不能推广为整个科学的比例。
+
+生成式 AI 可能加重这一阶段的负担。一项对约 210 万篇预印本的分析发现，被检测到使用大语言模型的作者，其产出因预印本平台而异增加了 36.2--59.8\%。与此同时，在人写的文本中，语句的复杂性是质量的信号，而在使用 AI 的文本中，它却与较低的评价相关（\href{https://doi.org/10.1126/science.adw3000}{Kusumegi et al. 2025}）。这意味着凭外观判断质量变得更难。该研究为观察性研究，作者也未主张因果关系。
+
+\subsection*{2.3 集中：大体递减的收益}
+科研经费集中的依据比一般设想的薄弱。在一项审阅 92 篇文献的综述中，讨论经费规模与绩效的 19 篇里有 17 篇报告了负相关、无关，或超过一定规模后停滞或递减（\href{https://doi.org/10.1162/qss\_a\_00002}{Aagaard et al. 2020}）。加拿大研究者的数据同样显示，影响力随经费呈递减收益（\href{https://doi.org/10.1371/journal.pone.0065263}{Fortin \& Currie 2013}）。不过，证据偏重于北美和生物医学领域，且绩效主要以论文指标衡量。对于粒子加速器这类存在最低规模的事业，不能直接套用。
+
+重要的可能不仅是集中的金额，还有方式。获得容忍早期失败、奖励长期成果的资助的生命科学家，比经历相近的对照组更频繁地发表高影响力论文，研究方向也更趋新颖（\href{https://doi.org/10.1111/j.1756-2171.2011.00140.x}{Azoulay et al. 2011}）。但这种资助的金额也远高于对照组所得，作者表明无法将激励方式的效应与资源的效应分开。因此，仅凭这一结果不能确定资助方式的效应。
+
+\subsection*{2.4 扩散：让已有的解法抵达}
+已有技术的抵达与新发明同样重要。一项涵盖 166 个国家、15 项技术的研究发现，从发明到采用平均需要 45 年，并估计采用时滞的差异至少可解释国家间人均收入差距的 25\%（\href{https://doi.org/10.1257/aer.100.5.2031}{Comin \& Hobijn 2010}）。这些数字依赖于模型假设。
+
+开放既是扩散，也是探索。对基因工程小鼠的知识产权限制放宽之后，后续研究增加，尤其是出现了更为多样的研究路径（\href{https://doi.org/10.1257/pol.20140062}{Murray et al. 2016}）。
+
+\subsection*{2.5 参与：未被利用的认知资源}
+认知资源可以增加，而已有的也并未得到充分利用。对准实验研究的 meta 分析估计，一年教育可使智力测验分数提高约 1--5 分（\href{https://doi.org/10.1177/0956797618774253}{Ritchie \& Tucker-Drob 2018}）。在美国，收入最高 1\% 家庭的子女成为发明者的概率约为中位数以下家庭子女的 10 倍，而小学三年级数学成绩只能解释不到三分之一的收入差距。如果女性、少数族裔和低收入家庭子女以与高收入白人男性相同的比率从事发明，发明者人数将约为现在的 4 倍（\href{https://doi.org/10.1093/qje/qjy028}{Bell et al. 2019}）。这只是简单换算，作者指出，这并不意味着福利会按同等程度增加。
+
+AI 在拓宽个人能力的同时，可能缩小群体的探索范围。一项对 4{,}130 万篇自然科学论文的分析显示，使用 AI 的研究者发表的论文为 3.02 倍，但 AI 研究所涉主题的范围窄了 4.63\%（\href{https://doi.org/10.1038/s41586-025-09922-y}{Hao et al. 2026}）。在写作短篇故事的实验中，采用 AI 创意的作品被评为更有创造性，但彼此更为相似（\href{https://doi.org/10.1126/sciadv.adn5290}{Doshi \& Hauser 2024}）。
+
+\section*{3. 最小配置模型}
+\subsection*{3.1 设定}
+设有 $M$ 种方案，方案 $i$ 的质量为 $\theta_i=e^{sZ_i}$，$Z_i\sim N(0,1)$。评价者不能直接观察 $\theta_i$，只能看到信号 $y_i=\ln\theta_i+\sigma\varepsilon_i$，$\varepsilon_i\sim N(0,1)$。$\sigma$ 越小，验证越准确。获得资源 $x$ 的方案产出 $\theta_i x^{\beta}$；若 $\beta<1$，则收益递减。总资源为 $M$。
+\begin{itemize}
+  \item \textbf{分散：}每种方案各得 1。
+  \item \textbf{集中：}信号最高的 $k=qM$ 种方案各得 $1/q$。
+\end{itemize}
+
+\subsection*{3.2 集中的条件}
+\textbf{命题.} 当 $M\to\infty$ 时，集中的产出大于分散的产出，当且仅当
+\[
+\beta>\beta^*=1-\frac{\ln G}{\ln(1/q)},\qquad G=\frac{\Phi(\rho s-z_q)}{q},\quad \rho=\frac{s}{\sqrt{s^2+\sigma^2}},\quad z_q=\Phi^{-1}(1-q)
+\]
+
+\textbf{证明.} 每种方案的平均产出，在分散时为 $E[\theta]$，在集中时为 $q\,q^{-\beta}E[\theta\mid\text{入选}]$。二者之比为 $q^{1-\beta}G$，其中 $G=E[\theta\mid\text{入选}]/E[\theta]$。对 $q^{1-\beta}G>1$ 取对数即得上述不等式。$G$ 的求法如下：标准化信号 $Y$ 与 $Z$ 服从相关系数为 $\rho$ 的二元正态分布，因此以 $e^{sZ}/E[e^{sZ}]$ 作测度变换后，$Y\sim N(\rho s,1)$。于是 $G=P(Y'>z_q)/q=\Phi(\rho s-z_q)/q$。$\blacksquare$
+
+$G$ 关于 $\sigma$ 递减，且当 $\sigma\to\infty$ 时收敛于 1，因此 $\beta^*$ 上升至 1。\textbf{当评价失去信息量时，只要收益递减，集中就不可能胜过分散。}该命题是已知正态选择公式的简单应用，本文不将其作为新的数学结果提出。
+
+等价条件 $\beta>1-\ln G/\ln(1/q)$ 本身的成立与 $G$ 背后的分布无关。而 $G=\Phi(\rho s-z_q)/q$ 只有在质量与信号服从联合正态分布的假设下才能得出。在第 4 节中失效的是后一式。
+
+\subsection*{3.3 数值结果}
+当 $s=1$、$q=0.1$ 时，阈值如下。
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{评价噪声 $\sigma$} & \textbf{选择增益 $G$} & \textbf{规模收益阈值 $\beta^*$} \\
+\midrule
+0 & 3.89 & 0.41 \\
+0.5 & 3.49 & 0.46 \\
+1 & 2.83 & 0.55 \\
+2 & 2.02 & 0.69 \\
+4 & 1.49 & 0.83 \\
+8 & 1.24 & 0.91 \\
+\bottomrule
+\end{tabular}
+\end{center}
+在 $M=1000$、重复 4{,}000 次的 18 种蒙特卡洛模拟条件下，产出比与公式的偏差在 0.3\% 以内。
+\begin{center}
+\includegraphics[width=0.72\textwidth]{fig1_threshold.pdf}
+\end{center}
+\nopagebreak
+\textbf{图 1.} 评价越准确、规模收益越大，集中有利的区域就越宽。曲线为命题中的 $\beta^*$（$s=1$，$q=0.1$），点为模拟结果（实心点：集中占优；空心点：分散占优）。图中横轴为评价噪声，纵轴为规模收益。
+
+\subsection*{3.4 缺乏验证的产量增长}
+现将采纳数固定为 10，增加候选数 $M$。若把总验证投入 $V$ 平均分给所有候选者，信号的方差即为 $M/V$。候选者增多时，其中包含优秀者的可能性增大，但辨别每个候选者的能力减弱。
+
+当 $V=100$ 时，采纳对象的平均质量在候选数为 160 时最高，为随机采纳的 2.86 倍；候选数为 10{,}240 时降至 1.39 倍。当 $V=300$ 时，峰值移至候选数 320 处的 3.84 倍（以所考察的网格为准）。
+\begin{center}
+\includegraphics[width=0.72\textwidth]{fig2_flood.pdf}
+\end{center}
+\nopagebreak
+\textbf{图 2.} 总验证投入固定时，候选者的增加超过某一点后会降低采纳对象的质量。误差线为均值的 95\% 置信区间（每种条件重复 4{,}000 次），大多小于符号。图中横轴为候选数，纵轴为采纳对象的平均质量（随机采纳 = 1）。
+
+这一结果依赖于把验证平均分给所有候选者的假设。若评价者只挑选部分候选者深入审查，则可避免质量下降。这说明了为何需要限制投稿量、预先筛查和分阶段评审。$V$ 固定的假设在现实中也未必总是成立（见 4.3 节）。
+
+\section*{4. 用真实评审数据进行检验}
+\subsection*{4.1 数据与方法}
+ICLR 连被拒和撤回论文的评审分数也予以公开，因此可以计算选择的增益。评审分数取自公开数据集（\href{https://doi.org/10.48550/arXiv.2404.08403}{González-Márquez \& Kobak 2024}）的 \href{https://github.com/berenslab/iclr-dataset}{26v1 版}中 2017--2025 年的记录。介绍该数据集的论文涵盖 2017--2024 年，2025 年的记录为其后追加。事后绩效方面，从 2018 年投稿中评审不少于 3 份的 966 篇里随机抽取 225 篇，按标题与 OpenAlex 的被引次数（2026 年 12 月 26 日查询）匹配，对匹配成功的 199 篇进行了分析。
+
+单份评审的信度以组内相关系数衡量，区间由自助法求得。一项分析同一会议 2017--2020 年数据的既有研究发现，就 2020 年全部投稿而言，分数与被引的秩相关为 0.46；但在录用结果相同的论文之间则较弱，海报为 0.17，被拒或撤回为 0.22，焦点报告和口头报告接近 0。评审者之间的一致性（Krippendorff's alpha）由 2017 年的 56\% 降至 2020 年的 39\%（\href{https://doi.org/10.48550/arXiv.2010.05137}{Tran et al. 2020}，预印本）。
+
+\subsection*{4.2 在评审者之间，公式大体成立}
+我们用部分评审者的分数选出排名靠前的论文，再用未参与选择的评审者的分数加以核验。以一名评审者选择时，实际值相对于正态选择公式的预测，在前 30\% 平均为 100\%，在前 10\% 平均为 87\%。两名评审者时分别为 104\% 和 91\%。该假设在中段拟合良好，在最顶端则高估。
+
+\subsection*{4.3 投稿增加，平均分数的信度仍得以维持}
+年投稿量由 489 篇增至 11{,}663 篇。单份评审的信度由 0.56 降至 0.38，但一篇论文评审平均分的信度自 2018 年以来保持在 0.66--0.74。这是因为评审总数也由 1{,}508 份增至 46{,}722 份。因此，3.4 节的结果是仅限于无法增加评审人力之处的条件性主张。由于评分量表逐年变化，本文不对年份之间的细微差异作出解释。
+
+\subsection*{4.4 选择的增益远小于公式所示}
+在 2018 年样本中，平均评审分数与对数被引次数的相关系数为 0.58。但以被引总数衡量的选择增益远低于公式的预测。
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \textbf{实际增益 $G$} & \textbf{公式的} & \textbf{实际数据的} & \textbf{公式的} \\
+\textbf{入选比例 $q$} & \textbf{（95\% 区间）} & \textbf{$G$} & \textbf{$\beta^*$} & \textbf{$\beta^*$} \\
+\midrule
+10\% & 1.67（0.85--3.08） & 5.35 & 0.78 & 0.27 \\
+20\% & 1.40（0.81--2.54） & 3.50 & 0.79 & 0.22 \\
+33\% & 1.35（0.81--2.29） & 2.50 & 0.73 & 0.18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=1\textwidth]{fig3_validation.pdf}
+\end{center}
+\nopagebreak
+\textbf{图 3.} 左：投稿增加，平均分数的信度仍得以维持。右：公式高估了选择顶端论文的增益。误差线为 95\% 自助法区间。
+
+原因在于少数极为成功的论文。被引最多的 5 篇占全部被引的 50\%，其中第一和第二名的平均评审分数均为 5.67 分，接近样本均值 5.41 分。单凭一个相关系数看不出这类遗漏。即使把未匹配的 26 篇按被引 0 次处理，前 10\% 的增益也为 1.76。由于样本小且结果受少数论文左右，重要的不是倍数本身，而是公式在三个比例上都落在区间之外。又由于三个区间都包含 1，凭此样本也无法确定按分数选择是否比随机选择更能增加被引总数。
+
+若照搬公式，只要 $\beta$ 超过 0.27 就会建议集中。而实际数据的点估计为 0.78，其区间宽达 0.51--1.07。
+
+\subsection*{4.5 替代公式的程序}
+若不以分布假设计算 $G$，而是从过去候选者的分数和成果中直接估计，即可避开这一问题。如果使用者设定的 $\beta$ 范围整体高于 $\beta^*$ 的 95\% 区间，则答案为集中；整体低于该区间，则为分散；二者重叠，则暂不判断。我们将该程序实现为 \texttt{code/decide.py}，并在已知正确答案的模拟情形中每种条件各测试 400 次。
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{模拟情形} & \textbf{历史记录数} & \textbf{程序误判} & \textbf{程序暂不判断} & \textbf{公式误判} \\
+\midrule
+公式的假设成立 & 100 / 300 / 1,000 & 0 / 0 / 0\% & 83 / 65 / 56\% & 7 / 3 / 3\% \\
+分数漏掉极大成功 & 100 / 300 / 1,000 & 0.3 / 0 / 0.3\% & 85 / 81 / 71\% & 25 / 19 / 24\% \\
+分数与成果无关 & 100 / 300 / 1,000 & 0 / 0 / 0\% & 50 / 43 / 30\% & 6 / 3 / 2\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+该程序以经常暂不判断换取很少出错。95\% 区间包含真值的比例为 90--93\%，略低于名义水平。对 ICLR 样本，若把 $\beta$ 的范围设为 0.5--0.9，三个比例均得出暂不判断。该程序需要落选候选者的成果数据，且尚未在实际机构的决策中测试。
+
+\section*{5. 对各主体的含义}
+以下是从第 2 节的证据、第 3 节的模型和第 4 节的检验中引出的建议，并非效果已获验证的处方。
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{lLLL}
+\toprule
+\textbf{主体} & \textbf{适合承担的阶段} & \textbf{建议} & \textbf{须防范的失败} \\
+\midrule
+个人 & 探索、验证 & 小而完整的公开贡献，重复研究与审查 & 产量竞争，判断外包 \\
+企业 & 集中、扩散 & 降低经验证解法的成本并加以推广 & 垄断，短期指标 \\
+国家 & 参与、探索 & 教育与基础研究，分阶段资助与退出条件，追踪落选项目的成果 & 缺乏评价能力的“选择与集中” \\
+社会 & 验证 & 容忍失败，反驳的自由，对审查劳动的回报 & 从众压力 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+国家的“选择与集中”是本文最能直接回应的领域。在决定集中的规模之前，应当先问两个问题：该领域的规模收益是多少？我们的评价过去是否真的选出了日后大获成功的候选者？第二个问题不能用评审者之间的一致程度来回答。在第 4 节的数据中，评审者相当一致，却未能识别出最大的成功。要回答它，就必须连同落选候选者此后的成果一并记录。若没有记录或无法得出结论，合理的顺序是先进行广泛的小额资助，看到结果后再集中。
+
+模型中不包含不可逆的损害。在病原体或核武器等没有机会纠正失败的领域，增加尝试本身就是风险，因此需要另作判断，即安全措施先于速度。
+
+\section*{6. 个人能做什么}
+\begin{enumerate}
+  \item \textbf{验证。}重复研究、代码审查和出处核对，没有所属机构也能做。ICLR 在投稿激增中仍能维持平均分数的信度，是因为评审也随之增加。越是难以增加验证者的地方，这种贡献的价值越大。
+  \item \textbf{自行限制提交量。}与其提交 10 件用 AI 完成的贡献，不如提交 1 件亲自验证过的，因为审查者的时间是共享资源。
+  \item \textbf{深入了解一个领域，并与相邻领域保持松散联系。}完全连接的群体较早停滞的实验提示，不立即照搬流行答案的时间可能是有价值的。由于也有相反的实验结果，这是值得一试的策略，而非原则。
+  \item \textbf{公开完整的成果。}把数据、代码乃至失败的结果，以他人能够接续使用的形式保留下来。
+  \item \textbf{给一个人以接触的机会。}有证据表明，童年接触创新的经历会提高成为发明者的可能性，这意味着教授与展示就是在增加认知资源。
+\end{enumerate}
+
+\section*{7. 可证伪的预测}
+\begin{itemize}
+  \item \textbf{P1.} 评价预测力越低的领域，科研经费集中度与领域整体绩效的关系越弱，或为负。如果评价预测力低而集中仍始终带来更好的绩效，则第 3 节的解释是错误的。
+  \item \textbf{P2.} 在评审人力不变而投稿因 AI 增加的期刊或开源仓库中，采纳对象的事后质量（以更正、回退、重复失败衡量）将会恶化。在限制接收量的地方，恶化应当较小。ICLR 的评审人力也增加了，因此该预测的前提不成立，预测尚未得到检验。
+  \item \textbf{P3.} 对规律性低的新问题，多样化团队较为有利；对规律性高的问题，专家团队较为有利。
+  \item \textbf{P4.} 成果越是集中于少数候选者的领域，正态公式对选择增益的高估就越大。这是看到第 4 节结果后提出的假设，须用其他数据检验。
+\end{itemize}
+
+\section*{8. 局限}
+\begin{itemize}
+  \item 由于是叙述性综合，文献选择可能存在偏倚。多数文献通过全文的自动摘要核对，四篇通过非出版本核对（见 1.2 节）。
+  \item 模型不涉及方案之间的相互作用、学习、时间、最低投资规模和策略行为。对于重要的是单一最佳成果而非总产出的问题，结论可能不同。
+  \item 本文未用真实数据估计 $\beta$，因此不判断集中对特定国家或领域是否正确。
+  \item 第 4 节的检验只使用一个领域、一个会议的数据，事后绩效只用了 2018 年一年的 199 篇样本。
+  \item 被引次数是价值的不完美代理指标。如果被录用这一事实本身增加了引用，则分数的预测力被高估。如果分数是讨论后修改的值，评审者之间的一致性也可能被夸大。
+  \item 把科研经费文献的结论推广到整个人类发展，属于类比。
+  \item 五个阶段的划分是供分析之用的框架，本文未对其本身加以检验。
+\end{itemize}
+
+\section*{9. 结论}
+多样性与集中不是反义词，而是先后次序。连接二者的是验证，验证越弱，集中的依据也越弱。这是在模型中得到证明的关系。在真实数据中，连选择的增益是否大于 1 都无法确定，而验证表面上运行良好并不足够。即使评审者意见一致、分数与被引相关，他们仍未能识别出最大的成功。
+
+因此，能够为集中提供正当理由的，不是精巧的公式，而是关于自己的选择过去有多准确的记录。留下记录、查明错误、不知道时暂不判断，这些不仅国家和机构，个人今天也可以开始。本文第一版所载的公式，也正是这样得到纠正的。
+
+\section*{数据、代码与 AI 使用}
+第 3 节的数字可由 \texttt{code/model.py} 复现，第 4 节的数字可由 \texttt{code/validate.py} 复现。配置程序见 \texttt{code/decide.py}，其使用条件整理于 \texttt{validation.md}。研究问题和问题设定由作者提出；文献调查、模型、代码和文稿初稿使用 Anthropic 的 AI 模型 Claude 完成。由于多数文献是经自动摘要核对的，再次引用数字时应核对原文。本中文译本同样由 Claude 协助制作。
+
+\textbf{v0.2.1 的变更：}对 v0.2 中标注“（全文未核对）”的 13 篇，通过公开版全文的自动摘要加以核对并取消标注。据此更正了仅把 Tran et al. (2020) 的相关称为“弱”的表述，并说明了 Azoulay et al. (2011) 的局限和 ICLR 数据集的版本。分析数字和结论没有变化。
+
+\textbf{v0.2 的变更：}增加了使用真实数据的检验（第 4 节），并据其结果修改了摘要、含义、预测、局限和结论。v0.1 的阈值公式不应用于实际决策。
+
+\section*{参考文献}
+\begin{itemize}[label={},leftmargin=1.5em,itemindent=-1.5em]
+  \item Aagaard, K., Kladakis, A., \& Nielsen, M. W. (2020). Concentration or dispersal of research funding? \textit{Quantitative Science Studies}, 1(1), 117-149. \url{https://doi.org/10.1162/qss_a_00002}
+  \item Azoulay, P., Graff Zivin, J. S., \& Manso, G. (2011). Incentives and creativity: Evidence from the academic life sciences. \textit{The RAND Journal of Economics}, 42(3), 527-554. \url{https://doi.org/10.1111/j.1756-2171.2011.00140.x}
+  \item Bell, A., Chetty, R., Jaravel, X., Petkova, N., \& Van Reenen, J. (2019). Who becomes an inventor in America? The importance of exposure to innovation. \textit{The Quarterly Journal of Economics}, 134(2), 647-713. \url{https://doi.org/10.1093/qje/qjy028}
+  \item Bloom, N., Jones, C. I., Van Reenen, J., \& Webb, M. (2020). Are ideas getting harder to find? \textit{American Economic Review}. \url{https://doi.org/10.1257/aer.20180338}
+  \item Comin, D., \& Hobijn, B. (2010). An exploration of technology diffusion. \textit{American Economic Review}, 100(5), 2031-2059. \url{https://doi.org/10.1257/aer.100.5.2031}
+  \item Derex, M., \& Boyd, R. (2016). Partial connectivity increases cultural accumulation within groups. \textit{Proceedings of the National Academy of Sciences}. \url{https://doi.org/10.1073/pnas.1518798113}
+  \item Doshi, A. R., \& Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. \textit{Science Advances}. \url{https://doi.org/10.1126/sciadv.adn5290}
+  \item Fortin, J.-M., \& Currie, D. J. (2013). Big science vs. little science: How scientific impact scales with funding. \textit{PLoS ONE}. \url{https://doi.org/10.1371/journal.pone.0065263}
+  \item González-Márquez, R., \& Kobak, D. (2024). Learning representations of learning representations. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2404.08403}
+  \item Grim, P., Singer, D. J., Bramson, A., Holman, B., McGeehan, S., \& Berger, W. J. (2019). Diversity, ability, and expertise in epistemic communities. \textit{Philosophy of Science}, 86(1), 98-123. \url{https://doi.org/10.1086/701070}
+  \item Hao, Q., Xu, F., Li, Y., \& Evans, J. (2026). Artificial intelligence tools expand scientists' impact but contract science's focus. \textit{Nature}, 649(8099), 1237-1243. \url{https://doi.org/10.1038/s41586-025-09922-y}
+  \item Holst, V., Algaba, A., Tori, F., Wenmackers, S., \& Ginis, V. (2024). Dataset artefacts are the hidden drivers of the declining disruptiveness in science. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2402.14583}
+  \item Hong, L., \& Page, S. E. (2004). Groups of diverse problem solvers can outperform groups of high-ability problem solvers. \textit{Proceedings of the National Academy of Sciences}, 101(46), 16385-16389. \url{https://doi.org/10.1073/pnas.0403723101}
+  \item Kusumegi, K., Yang, X., Ginsparg, P., de Vaan, M., Stuart, T., \& Yin, Y. (2025). Scientific production in the era of large language models. \textit{Science}. \url{https://doi.org/10.1126/science.adw3000}
+  \item Mason, W., \& Watts, D. J. (2012). Collaborative learning in networks. \textit{Proceedings of the National Academy of Sciences}. \url{https://doi.org/10.1073/pnas.1110069108}
+  \item Murray, F., Aghion, P., Dewatripont, M., Kolev, J., \& Stern, S. (2016). Of mice and academics: Examining the effect of openness on innovation. \textit{American Economic Journal: Economic Policy}, 8(1), 212-252. \url{https://doi.org/10.1257/pol.20140062}
+  \item Muthukrishna, M., \& Henrich, J. (2016). Innovation in the collective brain. \textit{Philosophical Transactions of the Royal Society B}. \url{https://doi.org/10.1098/rstb.2015.0192}
+  \item Open Science Collaboration (2015). Estimating the reproducibility of psychological science. \textit{Science}, 349(6251), aac4716. \url{https://doi.org/10.1126/science.aac4716}
+  \item Park, M., Leahey, E., \& Funk, R. J. (2023). Papers and patents are becoming less disruptive over time. \textit{Nature}, 613(7942), 138-144. \url{https://doi.org/10.1038/s41586-022-05543-x}
+  \item Park, M., Leahey, E., \& Funk, R. J. (2025). Robust evidence for declining disruptiveness: Assessing the role of zero-backward-citation works. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2503.00184}
+  \item Ritchie, S. J., \& Tucker-Drob, E. M. (2018). How much does education improve intelligence? A meta-analysis. \textit{Psychological Science}, 29(8), 1358-1369. \url{https://doi.org/10.1177/0956797618774253}
+  \item Tran, D., Valtchanov, A., Ganapathy, K., Feng, R., Slud, E., Goldblum, M., \& Goldstein, T. (2020). An open review of OpenReview: A critical analysis of the machine learning conference review process. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2010.05137}
+  \item Vaesen, K., Collard, M., Cosgrove, R., \& Roebroeks, W. (2016). Population size does not explain past changes in cultural complexity. \textit{Proceedings of the National Academy of Sciences}. \url{https://doi.org/10.1073/pnas.1520288113}
+  \item Wu, L., Wang, D., \& Evans, J. A. (2019). Large teams develop and small teams disrupt science and technology. \textit{Nature}, 566(7744), 378-382. \url{https://doi.org/10.1038/s41586-019-0941-9}
+\end{itemize}
+
+\end{document}

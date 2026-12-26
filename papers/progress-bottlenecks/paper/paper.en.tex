@@ -1,0 +1,272 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\graphicspath{{../figures/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\title{\textbf{Diversity, Verification, Concentration: A Literature Synthesis and a Minimal Allocation Model of the Bottlenecks to Human Progress}}
+\author{Hyeon-Geun Oh\\[2pt]
+\small Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea\\
+\small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{https://orcid.org/0009-0007-6327-2520}}
+\date{Working paper v0.2.1 \textperiodcentered{} 26 December 2026 (v0.1: 25 December 2026)\\[2pt]\small Not peer reviewed. English translation; the Korean version (\texttt{paper.tex}) is the original.}
+\begin{document}
+\maketitle
+
+\section*{Abstract}
+Should efforts to accelerate human progress favour universality, practical improvement, diversity, cognitive resources or concentrated capital? We argue that these are stages of one process (exploration, verification, concentration, diffusion, participation) and not rival answers. The evidence supports this only in part: one experiment finds that partially connected groups reach more complex solutions, another finds the opposite for efficient networks; returns to concentrated research funding mostly diminish; and the chance of becoming an inventor varies steeply with parental income. We then give a minimal allocation model. Concentrating resources on a top fraction $q$ beats even dispersal only if returns to scale $\beta$ exceed $\beta^*=1-\ln G/\ln(1/q)$, where the selection gain $G$ depends on evaluation accuracy. Tested on peer-review records from the ICLR machine-learning conference, the formula greatly overstates the gain from selection. Review scores correlate at 0.58 with log citations, yet the top-scored 10\% of papers earned 1.67 times the average citations (95\% interval 0.85 to 3.08), against 5.35 predicted, because scores missed a few very large successes. The premise of our second model, that verification effort stays fixed while candidates multiply, also failed there: submissions grew about 24-fold and reviews grew with them. The formula's threshold should therefore not be used for real allocation decisions. We propose instead a procedure that estimates the gain from past records and withholds judgement when they do not settle the question.
+
+\textbf{Keywords:} progress; exploration and exploitation; research funding allocation; collective intelligence; peer review; reproducibility; artificial intelligence
+
+\section*{1. The problem}
+``What must be done to advance humanity?'' is often posed as a choice of one answer. Should we follow universal principles, fix what is in front of us, protect diversity, expand cognitive resources, or pour capital into one place? This paper recasts the question as one of bottlenecks. If the five are stages of one process, the most valuable investment is the one made in the stage that is most blocked at the time.
+
+There are grounds for concern about the pace of progress. One estimate for the US economy as a whole finds that research effort has risen about 23-fold since the 1930s while research productivity has fallen to about one forty-first, so that sustaining growth requires research effort to double roughly every 13 years (\href{https://doi.org/10.1257/aer.20180338}{Bloom et al. 2020}). Papers and patents are also reported to have become less disruptive of existing streams of work (\href{https://doi.org/10.1038/s41586-022-05543-x}{Park et al. 2023}). The latter result is contested. Critics argue that a data error, papers recorded with zero references, produced the decline (\href{https://doi.org/10.48550/arXiv.2402.14583}{Holst et al. 2024}, preprint); the original authors reply that the decline remains even under that criterion (\href{https://doi.org/10.48550/arXiv.2503.00184}{Park et al. 2025}, preprint).
+
+\subsection*{1.1 Terms and value premises}
+By \textbf{progress} we mean that people become more able to live lives they value, and that this ability passes to the next generation. This is a normative premise, not a proposition to be proved. How to rank income, longevity, freedom and the reduction of suffering when they conflict cannot be settled by the analysis in this paper.
+
+We understand \textbf{universality} as shared procedure, not uniform conclusions. It consists of the rules that anyone may object, that claims are tested against evidence, and that errors are corrected.
+
+\subsection*{1.2 Scope of the literature}
+This is a narrative synthesis that looks for representative and opposing studies on each claim, not a systematic review. The model in Section~3 is tested against real review data in Section~4. For four sources we checked a publicly available version other than the published one: the \href{https://faculty.haas.berkeley.edu/manso/hhmi.pdf}{authors' public copy} of Azoulay et al. (2011), the \href{https://discovery-pp.ucl.ac.uk/id/eprint/17761/1/17761.pdf}{2009 working-paper version} of Murray et al. (2016), the \href{https://arxiv.org/abs/2106.11184}{author manuscript} of Park et al. (2023), and the \href{https://arxiv.org/abs/1709.02445}{preprint} of Wu et al. (2019). Detailed figures in these versions may differ from the published ones.
+
+\section*{2. Five stages and the evidence}
+\subsection*{2.1 Exploration: diversity helps under conditions}
+On one view, innovation is less the product of a few geniuses than a collective property arising from social connection, the fidelity of transmission and cultural variation (\href{https://doi.org/10.1098/rstb.2015.0192}{Muthukrishna \& Henrich 2016}). But models in which larger populations produce more complex culture have been criticised on both their assumptions and the archaeological evidence (\href{https://doi.org/10.1073/pnas.1520288113}{Vaesen et al. 2016}). Scale alone is not a sufficient explanation.
+
+More connection is not always better either. In an experiment with 24 six-person groups, no fully connected group found both of the key innovations on the two paths, whereas 7 of 12 partially connected groups did. Fully connected groups led early but stalled early (\href{https://doi.org/10.1073/pnas.1518798113}{Derex \& Boyd 2016}). By contrast, in 256 online experiments with 16-person groups, networks that spread information faster scored higher (\href{https://doi.org/10.1073/pnas.1110069108}{Mason \& Watts 2012}). The two tasks are structured differently, and which is closer to real research remains unresolved.
+
+The proposition that ``diversity trumps ability'' needs similar limits. The original computational model showed that a randomly drawn group can outperform a group of the best performers (\href{https://doi.org/10.1073/pnas.0403723101}{Hong \& Page 2004}). Later work reproduced this result but also showed that, when problems have enough regularity for expertise to transfer from one to another, the group of best performers does better (\href{https://doi.org/10.1086/701070}{Grim et al. 2019}). It is safer to read this as saying that diversity is worth more the less familiar the problem is.
+
+Team size also divides roles. In an analysis of more than 65 million papers, patents and software products, small teams tended to open new directions and large teams to develop existing ones (\href{https://doi.org/10.1038/s41586-019-0941-9}{Wu et al. 2019}). The count comes from the published abstract; the preprint we checked gives more than 50 million. The indicator used in that study belongs to the same family as the contested one in Section~1, so it should be read with care.
+
+\subsection*{2.2 Verification: the condition for accumulation}
+Nothing can be built on wrong results. When 100 psychology studies were repeated, 97\% of the originals had been statistically significant but only 36\% of the replications were (\href{https://doi.org/10.1126/science.aac4716}{Open Science Collaboration 2015}). This is one field and cannot be generalised to science as a whole.
+
+Generative AI may add to the burden at this stage. In an analysis of about 2.1 million preprints, the output of authors with detected use of large language models rose by 36.2--59.8\%, depending on the repository. At the same time, complex writing, a signal of quality in human-written text, was associated with lower assessments in AI-assisted text (\href{https://doi.org/10.1126/science.adw3000}{Kusumegi et al. 2025}). Quality has become harder to judge from appearance. The study is observational and its authors do not claim causation.
+
+\subsection*{2.3 Concentration: returns that mostly diminish}
+The case for concentrating research funding is weaker than often assumed. In a review of 92 publications, 17 of the 19 studies on grant size and performance reported a negative relation, no relation, or stagnation or diminishing returns beyond a certain size (\href{https://doi.org/10.1162/qss\_a\_00002}{Aagaard et al. 2020}). Among Canadian researchers too, impact showed diminishing returns to funding (\href{https://doi.org/10.1371/journal.pone.0065263}{Fortin \& Currie 2013}). The evidence is, however, skewed toward North America and biomedicine, and performance was measured mainly by publication indicators. It does not transfer directly to undertakings with a minimum scale, such as particle accelerators.
+
+The manner of concentration may matter as well as the amount. Life scientists whose support tolerated early failure and rewarded long-term results produced high-impact papers far more often than a comparison group with similar careers, and moved toward more novel directions (\href{https://doi.org/10.1111/j.1756-2171.2011.00140.x}{Azoulay et al. 2011}). But that support was also much larger than what the comparison group received, and the authors state that they cannot separate the effect of incentives from the effect of resources. This result alone therefore cannot establish the effect of the manner of support.
+
+\subsection*{2.4 Diffusion: getting existing solutions to people}
+The reach of existing technology matters as much as new invention. A study of 15 technologies in 166 countries found an average lag of 45 years between invention and adoption, and estimated that differences in adoption lags account for at least 25\% of cross-country differences in income per person (\href{https://doi.org/10.1257/aer.100.5.2031}{Comin \& Hobijn 2010}). These figures depend on the model's assumptions.
+
+Openness is a form of exploration as well as diffusion. After intellectual-property restrictions on genetically engineered mice were relaxed, follow-on research increased and, in particular, more diverse lines of research opened up (\href{https://doi.org/10.1257/pol.20140062}{Murray et al. 2016}).
+
+\subsection*{2.5 Participation: cognitive resources left unused}
+Cognitive resources can be increased, and those that exist are not all used. A meta-analysis of quasi-experimental studies estimated that one year of education raises intelligence-test scores by about 1--5 points (\href{https://doi.org/10.1177/0956797618774253}{Ritchie \& Tucker-Drob 2018}). In the United States, children from families in the top 1\% of income were about ten times as likely to become inventors as children from below-median families, and third-grade mathematics scores explained less than one third of the income gap. If women, minorities and children from low-income families invented at the same rate as white men from high-income families, there would be about four times as many inventors (\href{https://doi.org/10.1093/qje/qjy028}{Bell et al. 2019}). This is a simple conversion, and the authors note that it does not mean welfare would rise by the same amount.
+
+AI may widen what individuals can do while narrowing what the group explores. In an analysis of 41.3 million natural-science papers, researchers who used AI published 3.02 times as many papers, but the range of topics covered by AI research was 4.63\% narrower (\href{https://doi.org/10.1038/s41586-025-09922-y}{Hao et al. 2026}). In an experiment on writing short stories, too, stories written with AI ideas were rated more creative but were more alike (\href{https://doi.org/10.1126/sciadv.adn5290}{Doshi \& Hauser 2024}).
+
+\section*{3. A minimal allocation model}
+\subsection*{3.1 Set-up}
+There are $M$ approaches, and approach $i$ has quality $\theta_i=e^{sZ_i}$ with $Z_i\sim N(0,1)$. The evaluator does not observe $\theta_i$ directly but only the signal $y_i=\ln\theta_i+\sigma\varepsilon_i$, $\varepsilon_i\sim N(0,1)$. The smaller $\sigma$ is, the more accurate the verification. An approach given resources $x$ yields $\theta_i x^{\beta}$; returns diminish if $\beta<1$. Total resources are $M$.
+\begin{itemize}
+  \item \textbf{Dispersal:} give 1 to every approach.
+  \item \textbf{Concentration:} give $1/q$ to each of the $k=qM$ approaches with the highest signals.
+\end{itemize}
+
+\subsection*{3.2 The condition for concentration}
+\textbf{Proposition.} As $M\to\infty$, the output of concentration exceeds that of dispersal if and only if
+\[
+\beta>\beta^*=1-\frac{\ln G}{\ln(1/q)},\qquad G=\frac{\Phi(\rho s-z_q)}{q},\quad \rho=\frac{s}{\sqrt{s^2+\sigma^2}},\quad z_q=\Phi^{-1}(1-q).
+\]
+
+\textbf{Proof.} Output per approach is $E[\theta]$ under dispersal and $q\,q^{-\beta}E[\theta\mid\text{selected}]$ under concentration. Their ratio is $q^{1-\beta}G$, where $G=E[\theta\mid\text{selected}]/E[\theta]$. Taking logarithms of $q^{1-\beta}G>1$ gives the inequality. $G$ is obtained as follows. The standardised signal $Y$ and $Z$ are bivariate normal with correlation $\rho$, so under the change of measure $e^{sZ}/E[e^{sZ}]$ we have $Y\sim N(\rho s,1)$. Hence $G=P(Y'>z_q)/q=\Phi(\rho s-z_q)/q$. $\blacksquare$
+
+$G$ decreases in $\sigma$ and converges to 1 as $\sigma\to\infty$, so $\beta^*$ rises to 1. \textbf{When evaluation becomes uninformative, concentration cannot beat dispersal as long as returns diminish.} The proposition is a simple application of a known normal selection formula, and we do not claim it as a new mathematical result.
+
+The equivalence $\beta>1-\ln G/\ln(1/q)$ itself holds whatever the distribution behind $G$. By contrast, $G=\Phi(\rho s-z_q)/q$ follows only from the assumption that quality and signal are jointly normal. It is this second expression that breaks down in Section~4.
+
+\subsection*{3.3 Numerical results}
+For $s=1$ and $q=0.1$ the thresholds are as follows.
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+\textbf{Evaluation noise $\sigma$} & \textbf{Selection gain $G$} & \textbf{Threshold returns to scale $\beta^*$} \\
+\midrule
+0 & 3.89 & 0.41 \\
+0.5 & 3.49 & 0.46 \\
+1 & 2.83 & 0.55 \\
+2 & 2.02 & 0.69 \\
+4 & 1.49 & 0.83 \\
+8 & 1.24 & 0.91 \\
+\bottomrule
+\end{tabular}
+\end{center}
+In 18 Monte Carlo conditions with $M=1000$ and 4,000 repetitions, the output ratio agreed with the formula to within 0.3\%.
+\begin{center}
+\includegraphics[width=0.72\textwidth]{fig1_threshold.pdf}
+\end{center}
+\nopagebreak
+\textbf{Figure 1.} The region in which concentration pays grows as evaluation becomes more accurate and returns to scale larger. The curve is $\beta^*$ from the proposition ($s=1$, $q=0.1$); points are simulations (filled: concentration wins; open: dispersal wins).
+
+\subsection*{3.4 More production without more verification}
+Now fix the number accepted at 10 and increase the number of candidates $M$. If total verification effort $V$ is spread evenly over all candidates, the variance of the signal is $M/V$. More candidates make it likelier that an outstanding one is among them, but weaken the power to tell each one apart.
+
+With $V=100$, the mean quality of accepted items peaked at 2.86 times that of random acceptance with 160 candidates and fell to 1.39 times with 10,240. With $V=300$ the peak moves to 3.84 times at 320 candidates (on the grid examined).
+\begin{center}
+\includegraphics[width=0.72\textwidth]{fig2_flood.pdf}
+\end{center}
+\nopagebreak
+\textbf{Figure 2.} With total verification effort fixed, more candidates lower the quality of accepted items beyond some point. Error bars are 95\% confidence intervals of the mean (4,000 repetitions per condition) and are mostly smaller than the symbols.
+
+This result depends on verification being spread evenly over all candidates. Evaluators who pick out some candidates to examine in depth can avoid the fall in quality, which explains the need for submission limits, pre-screening and staged review. Nor does the assumption of a fixed $V$ always hold in reality (Section~4.3).
+
+\section*{4. Validation on real review data}
+\subsection*{4.1 Data and method}
+ICLR publishes review scores even for rejected and withdrawn papers, so the gain from selection can be calculated. For review scores we used the 2017--2025 records in \href{https://github.com/berenslab/iclr-dataset}{version 26v1} of a public dataset (\href{https://doi.org/10.48550/arXiv.2404.08403}{González-Márquez \& Kobak 2024}). The paper introducing the dataset covers 2017--2024; the 2025 records were added later. For later performance, we randomly drew 225 of the 966 papers submitted in 2018 that had at least three reviews and matched them by title to citation counts in OpenAlex (queried 26 December 2026). The 199 matched papers were analysed.
+
+The reliability of a single review was measured by the intraclass correlation coefficient, with bootstrap intervals. An earlier study of 2017--2020 data from the same conference found a rank correlation between scores and citations of 0.46 over all 2020 submissions, but weak correlations among papers with the same decision: 0.17 for posters, 0.22 for rejected or withdrawn papers, and close to 0 for spotlights and oral presentations. Agreement among reviewers (Krippendorff's alpha) fell from 56\% in 2017 to 39\% in 2020 (\href{https://doi.org/10.48550/arXiv.2010.05137}{Tran et al. 2020}, preprint).
+
+\subsection*{4.2 Between reviewers, the formula is roughly right}
+We selected top papers using the scores of some reviewers and checked them with the scores of reviewers not used in the selection. With one reviewer, the actual value averaged 100\% of the normal selection formula's prediction for the top 30\% and 87\% for the top 10\%. With two reviewers the figures were 104\% and 91\%. The assumption fits well in the middle and overestimates at the very top.
+
+\subsection*{4.3 Average scores stayed reliable as submissions grew}
+Annual submissions rose from 489 to 11,663. The reliability of a single review fell from 0.56 to 0.38, but the reliability of a paper's average score has stayed at 0.66--0.74 since 2018, because the total number of reviews rose too, from 1,508 to 46,722. The result in Section~3.4 is therefore a conditional claim limited to places that cannot add reviewers. Because the scoring scale changed over the years, we do not interpret small differences between years.
+
+\subsection*{4.4 The gain from selection was far smaller than the formula says}
+In the 2018 sample, the correlation between average review score and log citations was 0.58. Yet the gain from selection, measured by total citations, fell far short of the formula's prediction.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \textbf{Actual gain $G$} & \textbf{$G$ from} & \textbf{$\beta^*$ from} & \textbf{$\beta^*$ from} \\
+\textbf{Fraction selected $q$} & \textbf{(95\% interval)} & \textbf{formula} & \textbf{actual data} & \textbf{formula} \\
+\midrule
+10\% & 1.67 (0.85--3.08) & 5.35 & 0.78 & 0.27 \\
+20\% & 1.40 (0.81--2.54) & 3.50 & 0.79 & 0.22 \\
+33\% & 1.35 (0.81--2.29) & 2.50 & 0.73 & 0.18 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\includegraphics[width=1\textwidth]{fig3_validation.pdf}
+\end{center}
+\nopagebreak
+\textbf{Figure 3.} Left: average scores stayed reliable as submissions grew. Right: the formula overstated the gain from selecting the top. Bars are 95\% bootstrap intervals.
+
+The cause is a small number of very large successes. The five most-cited papers accounted for 50\% of all citations, and the papers ranked first and second each had an average review score of 5.67, close to the sample mean of 5.41. A single correlation coefficient does not reveal omissions of this kind. Treating the 26 unmatched papers as having zero citations still gave a top-10\% gain of 1.76. The sample is small and a few papers drive the result, so what matters is less the multiple itself than that the formula lies outside the interval at all three fractions. Because all three intervals include 1, this sample also cannot establish that selecting by score yields more total citations than selecting at random.
+
+Used as it stands, the formula would have recommended concentration whenever $\beta$ exceeded 0.27. The point estimate from the actual data is 0.78, with a wide interval of 0.51--1.07.
+
+\subsection*{4.5 A procedure to replace the formula}
+The problem can be avoided by estimating $G$ directly from the scores and outcomes of past candidates and not from a distributional assumption. The answer is concentration if the whole range of $\beta$ specified by the user lies above the 95\% interval of $\beta^*$, dispersal if it lies below, and no verdict if the two overlap. We implemented this procedure in \texttt{code/decide.py} and tested it 400 times per condition in simulated situations where the right answer is known.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+& \textbf{Past} & \textbf{Procedure} & \textbf{Procedure} & \textbf{Formula} \\
+\textbf{Simulated situation} & \textbf{records} & \textbf{wrong} & \textbf{withheld} & \textbf{wrong} \\
+\midrule
+Formula's assumptions hold & 100 / 300 / 1,000 & 0 / 0 / 0\% & 83 / 65 / 56\% & 7 / 3 / 3\% \\
+Scores miss very large successes & 100 / 300 / 1,000 & 0.3 / 0 / 0.3\% & 85 / 81 / 71\% & 25 / 19 / 24\% \\
+Scores unrelated to outcomes & 100 / 300 / 1,000 & 0 / 0 / 0\% & 50 / 43 / 30\% & 6 / 3 / 2\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+The procedure often withholds judgement in exchange for rarely being wrong. The 95\% intervals contained the true value 90--93\% of the time, slightly below their nominal level. With $\beta$ set to 0.5--0.9, the ICLR sample gives no verdict at all three fractions. The procedure needs the outcomes of rejected candidates as well, and it has not yet been tested in a real institution's decisions.
+
+\section*{5. Implications by actor}
+The following are suggestions drawn from the evidence in Section~2, the model in Section~3 and the validation in Section~4. They are not prescriptions of proven effect.
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{lLLL}
+\toprule
+\textbf{Actor} & \textbf{Suitable stages} & \textbf{Suggestions} & \textbf{Failures to watch for} \\
+\midrule
+Individuals & Exploration, verification & Small, complete public contributions; replication and review & Competing on volume; outsourcing judgement \\
+Firms & Concentration, diffusion & Lowering the cost of verified solutions and spreading them & Monopoly; short-term indicators \\
+States & Participation, exploration & Education and basic research; staged support with withdrawal conditions; tracking the outcomes of rejected projects & Picking winners without the capacity to evaluate \\
+Society & Verification & Tolerance of failure; freedom to object; reward for review work & Pressure to conform \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+A state policy of ``selection and concentration'' is what this paper speaks to most directly. Before setting the scale of concentration, two questions should be asked. What are the returns to scale in this field? And has our evaluation actually picked the candidates that later succeeded on a large scale? The second cannot be answered by how far reviewers agree with one another. In the data of Section~4 the reviewers agreed fairly well but failed to identify the largest successes. Answering it requires recording what later became of rejected candidates as well. Where records are missing or inconclusive, it is reasonable to start with small, wide support and to concentrate after seeing results.
+
+The model contains no irreversible harm. In fields such as pathogens or nuclear weapons, where there is no chance to correct a failure, increasing the number of attempts is itself a risk, and a separate judgement is needed that safeguards come before speed.
+
+\section*{6. What can an individual do?}
+\begin{enumerate}
+  \item \textbf{Verify.} Replication, code review and source checking can be done without an affiliation. ICLR kept its average scores reliable through a surge in submissions because reviewing grew too. The contribution is worth most where it is hard to add people who verify.
+  \item \textbf{Limit your own submissions.} Send one contribution you have verified yourself instead of ten made with AI, because reviewers' time is a shared resource.
+  \item \textbf{Know one field deeply and connect loosely to its neighbours.} The experiment in which fully connected groups stalled early suggests that time spent not copying the fashionable answer can be valuable. There is contrary experimental evidence, so this is a strategy worth trying and not a principle.
+  \item \textbf{Publish complete work.} Leave data, code and even failed results in a form others can build on.
+  \item \textbf{Give one person a chance at exposure.} Evidence that childhood exposure to innovation raises the likelihood of inventing means that teaching and showing are ways of increasing cognitive resources.
+\end{enumerate}
+
+\section*{7. Falsifiable predictions}
+\begin{itemize}
+  \item \textbf{P1.} The lower the predictive power of evaluation in a field, the weaker or more negative the relation between funding concentration and the field's overall performance. If concentration consistently performs better even where evaluation predicts poorly, the account in Section~3 is wrong.
+  \item \textbf{P2.} In journals or open-source repositories where AI has increased submissions but reviewing capacity has not changed, the later quality of accepted items (measured by corrections, reversions and failed replications) will worsen. The deterioration should be smaller where submissions are limited. At ICLR reviewing capacity also grew, so the premise did not hold and the prediction remains untested.
+  \item \textbf{P3.} Diverse teams will do better on new problems with little regularity, and expert teams on problems with much regularity.
+  \item \textbf{P4.} The more a field's outcomes are concentrated in a few candidates, the more the normal formula will overstate the gain from selection. This hypothesis was formed after seeing the results of Section~4 and must be tested on other data.
+\end{itemize}
+
+\section*{8. Limitations}
+\begin{itemize}
+  \item Because this is a narrative synthesis, the choice of literature may be biased. Many sources were checked through automatic summaries of the full text, and four through versions other than the published one (Section~1.2).
+  \item The model does not cover interaction among approaches, learning, time, minimum investment scale or strategic behaviour. Conclusions may differ for problems in which only the single best outcome matters and not total output.
+  \item We did not estimate $\beta$ from real data. We therefore do not judge whether concentration is right for any particular country or field.
+  \item The validation in Section~4 uses data from one conference in one field, and later performance only for a sample of 199 papers from the single year 2018.
+  \item Citations are an imperfect proxy for value. If acceptance itself raised citations, the predictive power of scores is overstated. If scores were revised after discussion, agreement among reviewers may also be inflated.
+  \item Extending conclusions about research funding to human progress as a whole is an analogy.
+  \item The division into five stages is an analytical framework, and we did not test it as such.
+\end{itemize}
+
+\section*{9. Conclusion}
+Diversity and concentration are not opposites but a sequence. Verification links them, and the weaker the verification, the weaker the case for concentration. That relation is proved within the model. In the real data we could not even establish that the gain from selection exceeded 1, and the appearance of good verification was not enough. Reviewers agreed and their scores correlated with citations, yet they failed to identify the largest successes.
+
+What justifies concentration, then, is not an elaborate formula but a record of how often one's own selections have been right. Keeping records, checking what was wrong and withholding judgement when one does not know are things that individuals, as well as states and institutions, can start today. The formula in the first version of this paper was itself corrected in this way.
+
+\section*{Data, code and use of AI}
+The figures in Section~3 are reproduced by \texttt{code/model.py} and those in Section~4 by \texttt{code/validate.py}. The allocation procedure is in \texttt{code/decide.py}, and its conditions of use are set out in \texttt{validation.md}. The author posed the research question and framed the problem; the literature search, model, code and draft manuscript were produced with Claude, an AI model from Anthropic. Because many sources were checked through automatic summaries, the originals should be consulted before any figure is cited again. This English translation was also prepared with Claude.
+
+\textbf{Changes in v0.2.1:} The 13 sources marked ``(full text not checked)'' in v0.2 were checked through automatic summaries of publicly available full texts, and the marks were removed. As a result we corrected a passage that had described the correlation in Tran et al. (2020) only as weak, and stated the limitation of Azoulay et al. (2011) and the version of the ICLR dataset. The analytical figures and conclusions did not change.
+
+\textbf{Changes in v0.2:} We added the validation on real data (Section~4) and revised the abstract, implications, predictions, limitations and conclusion accordingly. The threshold formula of v0.1 should not be used for real decisions.
+
+\section*{References}
+\begin{itemize}[label={},leftmargin=1.5em,itemindent=-1.5em]
+  \item Aagaard, K., Kladakis, A., \& Nielsen, M. W. (2020). Concentration or dispersal of research funding? \textit{Quantitative Science Studies}, 1(1), 117-149. \url{https://doi.org/10.1162/qss_a_00002}
+  \item Azoulay, P., Graff Zivin, J. S., \& Manso, G. (2011). Incentives and creativity: Evidence from the academic life sciences. \textit{The RAND Journal of Economics}, 42(3), 527-554. \url{https://doi.org/10.1111/j.1756-2171.2011.00140.x}
+  \item Bell, A., Chetty, R., Jaravel, X., Petkova, N., \& Van Reenen, J. (2019). Who becomes an inventor in America? The importance of exposure to innovation. \textit{The Quarterly Journal of Economics}, 134(2), 647-713. \url{https://doi.org/10.1093/qje/qjy028}
+  \item Bloom, N., Jones, C. I., Van Reenen, J., \& Webb, M. (2020). Are ideas getting harder to find? \textit{American Economic Review}. \url{https://doi.org/10.1257/aer.20180338}
+  \item Comin, D., \& Hobijn, B. (2010). An exploration of technology diffusion. \textit{American Economic Review}, 100(5), 2031-2059. \url{https://doi.org/10.1257/aer.100.5.2031}
+  \item Derex, M., \& Boyd, R. (2016). Partial connectivity increases cultural accumulation within groups. \textit{Proceedings of the National Academy of Sciences}. \url{https://doi.org/10.1073/pnas.1518798113}
+  \item Doshi, A. R., \& Hauser, O. P. (2024). Generative AI enhances individual creativity but reduces the collective diversity of novel content. \textit{Science Advances}. \url{https://doi.org/10.1126/sciadv.adn5290}
+  \item Fortin, J.-M., \& Currie, D. J. (2013). Big science vs. little science: How scientific impact scales with funding. \textit{PLoS ONE}. \url{https://doi.org/10.1371/journal.pone.0065263}
+  \item González-Márquez, R., \& Kobak, D. (2024). Learning representations of learning representations. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2404.08403}
+  \item Grim, P., Singer, D. J., Bramson, A., Holman, B., McGeehan, S., \& Berger, W. J. (2019). Diversity, ability, and expertise in epistemic communities. \textit{Philosophy of Science}, 86(1), 98-123. \url{https://doi.org/10.1086/701070}
+  \item Hao, Q., Xu, F., Li, Y., \& Evans, J. (2026). Artificial intelligence tools expand scientists' impact but contract science's focus. \textit{Nature}, 649(8099), 1237-1243. \url{https://doi.org/10.1038/s41586-025-09922-y}
+  \item Holst, V., Algaba, A., Tori, F., Wenmackers, S., \& Ginis, V. (2024). Dataset artefacts are the hidden drivers of the declining disruptiveness in science. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2402.14583}
+  \item Hong, L., \& Page, S. E. (2004). Groups of diverse problem solvers can outperform groups of high-ability problem solvers. \textit{Proceedings of the National Academy of Sciences}, 101(46), 16385-16389. \url{https://doi.org/10.1073/pnas.0403723101}
+  \item Kusumegi, K., Yang, X., Ginsparg, P., de Vaan, M., Stuart, T., \& Yin, Y. (2025). Scientific production in the era of large language models. \textit{Science}. \url{https://doi.org/10.1126/science.adw3000}
+  \item Mason, W., \& Watts, D. J. (2012). Collaborative learning in networks. \textit{Proceedings of the National Academy of Sciences}. \url{https://doi.org/10.1073/pnas.1110069108}
+  \item Murray, F., Aghion, P., Dewatripont, M., Kolev, J., \& Stern, S. (2016). Of mice and academics: Examining the effect of openness on innovation. \textit{American Economic Journal: Economic Policy}, 8(1), 212-252. \url{https://doi.org/10.1257/pol.20140062}
+  \item Muthukrishna, M., \& Henrich, J. (2016). Innovation in the collective brain. \textit{Philosophical Transactions of the Royal Society B}. \url{https://doi.org/10.1098/rstb.2015.0192}
+  \item Open Science Collaboration (2015). Estimating the reproducibility of psychological science. \textit{Science}, 349(6251), aac4716. \url{https://doi.org/10.1126/science.aac4716}
+  \item Park, M., Leahey, E., \& Funk, R. J. (2023). Papers and patents are becoming less disruptive over time. \textit{Nature}, 613(7942), 138-144. \url{https://doi.org/10.1038/s41586-022-05543-x}
+  \item Park, M., Leahey, E., \& Funk, R. J. (2025). Robust evidence for declining disruptiveness: Assessing the role of zero-backward-citation works. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2503.00184}
+  \item Ritchie, S. J., \& Tucker-Drob, E. M. (2018). How much does education improve intelligence? A meta-analysis. \textit{Psychological Science}, 29(8), 1358-1369. \url{https://doi.org/10.1177/0956797618774253}
+  \item Tran, D., Valtchanov, A., Ganapathy, K., Feng, R., Slud, E., Goldblum, M., \& Goldstein, T. (2020). An open review of OpenReview: A critical analysis of the machine learning conference review process. \textit{arXiv}. \url{https://doi.org/10.48550/arXiv.2010.05137}
+  \item Vaesen, K., Collard, M., Cosgrove, R., \& Roebroeks, W. (2016). Population size does not explain past changes in cultural complexity. \textit{Proceedings of the National Academy of Sciences}. \url{https://doi.org/10.1073/pnas.1520288113}
+  \item Wu, L., Wang, D., \& Evans, J. A. (2019). Large teams develop and small teams disrupt science and technology. \textit{Nature}, 566(7744), 378-382. \url{https://doi.org/10.1038/s41586-019-0941-9}
+\end{itemize}
+
+\end{document}
