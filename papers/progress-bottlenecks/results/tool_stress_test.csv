@@ -1,0 +1,10 @@
+world,past_records,true_gain,tool_wrong,tool_undecided,formula_wrong,interval_coverage
+formula holds,100,2.7911,0.0,0.8325,0.07,0.9025
+formula holds,300,2.7911,0.0,0.6525,0.03,0.8975
+formula holds,1000,2.7911,0.0,0.56,0.0325,0.9025
+hits missed by scores,100,1.9014,0.0025,0.845,0.2475,0.9225
+hits missed by scores,300,1.9014,0.0,0.8125,0.19,0.9275
+hits missed by scores,1000,1.9014,0.0025,0.705,0.24,0.93
+scores are useless,100,1.0013,0.0,0.5025,0.0575,0.9125
+scores are useless,300,1.0013,0.0,0.425,0.0275,0.905
+scores are useless,1000,1.0013,0.0,0.295,0.0175,0.905
