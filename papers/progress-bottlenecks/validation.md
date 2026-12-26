@@ -17,7 +17,7 @@
 
 ## 자료
 
-- **심사 점수:** [ICLR 데이터셋](https://github.com/berenslab/iclr-dataset)(González-Márquez & Kobak 2024, MIT 라이선스). 기계학습 학회 ICLR에 제출된 2017~2025년 논문의 심사 점수로, 탈락하거나 철회된 논문도 포함한다.
+- **심사 점수:** [ICLR 데이터셋](https://github.com/berenslab/iclr-dataset) 26v1 판(González-Márquez & Kobak 2024, MIT 라이선스). 기계학습 학회 ICLR에 제출된 2017~2025년 논문의 심사 점수로, 탈락하거나 철회된 논문도 포함한다.
 - **사후 성과:** 2018년 제출작 중 심사가 3건 이상인 966편에서 225편을 무작위로 뽑아 [OpenAlex](https://openalex.org)의 피인용 수(2026-12-26 조회)와 제목으로 연결했다. 199편이 연결되었다.
 
 ## 검토 1: 심사 점수의 신뢰도

@@ -4,7 +4,7 @@
 
 이 물음을 문헌 종합과 작은 수학 모형으로 다룬 작업 논문입니다. **동료평가를 거치지 않았습니다.**
 
-**[논문 v0.2 읽기 (Markdown)](paper/paper.md)** · **[PDF](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [참고문헌 BibTeX](paper/references.bib) · [English abstract](paper/paper.md#abstract)
+**[논문 v0.2.1 읽기 (Markdown)](paper/paper.md)** · **[PDF](paper/paper.pdf)** · [LaTeX](paper/paper.tex) · [참고문헌 BibTeX](paper/references.bib) · [English abstract](paper/paper.md#abstract)
 
 ## 핵심 주장
 
